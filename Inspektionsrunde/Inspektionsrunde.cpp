@@ -110,6 +110,21 @@ int main() {
         cout << flotte.at(i).getName() << ": Akku " << flotte.at(i).getAkku()
              << ", Messungen " << flotte.at(i).getAnzahlMessungen() << "\n";
     }
+
+    // Druckmessstelle: erlaubt sind 3 bis 8.
+    Bereichsmesspunkt druck("Druck", 3, 8);
+    vector<int> pruefwerte = {2, 3, 8, 9};
+    for (int i = 0; i < pruefwerte.size(); i++) {
+        druck.messen(pruefwerte.at(i));
+        cout << druck.getName() << ": " << druck.getMesswert();
+        if (druck.istZuNiedrig()) {
+            cout << " zu niedrig";
+        }
+        if (druck.istZuHoch()) {
+            cout << " zu hoch";
+        }
+        cout << "\n";
+    }
     return 0;
 }
 
