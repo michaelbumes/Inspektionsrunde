@@ -31,6 +31,14 @@ public:
     bool istZuHoch() const;
 };
 
+class Bereichsmesspunkt : public Messpunkt {
+private:
+    int untergrenze;
+public:
+    Bereichsmesspunkt(string startName, int startUntergrenze, int startObergrenze);
+    bool istZuNiedrig() const;
+};
+
 class Roboter {
 private:
     string name;
@@ -202,6 +210,15 @@ void Messpunkt::messen(int wert) {
 
 bool Messpunkt::istZuHoch() const {
     return messwert > grenzwert;
+}
+
+Bereichsmesspunkt::Bereichsmesspunkt(string startName, int startUntergrenze, int startObergrenze)
+    : Messpunkt(startName, startObergrenze) {
+    untergrenze = startUntergrenze;
+}
+
+bool Bereichsmesspunkt::istZuNiedrig() const {
+    return getMesswert() < untergrenze;
 }
 
 void Sensor::erfassen(int messwert) {
